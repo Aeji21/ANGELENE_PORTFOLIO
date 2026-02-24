@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Angelene Guiao — About</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,700&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0d0d0c;--surface:#161614;--border:rgba(255,255,255,.07);
+  --gold:#f0a500;--white:#f0ede6;--muted:rgba(240,237,230,.42);
+  --card:rgba(255,255,255,.03);--pill-bg:rgba(22,21,18,.9);
+  --f:'Plus Jakarta Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:var(--f);font-weight:400;overflow-x:hidden;padding-left:90px;}
+body::before{content:'';position:fixed;inset:0;z-index:-1;opacity:.028;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;}
+
+/* sidenav */
+.sidenav{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:400;}
+.pill{background:var(--pill-bg);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.08);border-radius:50px;padding:14px 11px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 12px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05);}
+.ni{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:rgba(255,255,255,.28);position:relative;transition:color .3s,background .3s;}
+.ni.active{background:var(--gold);color:#1a0e00;box-shadow:0 4px 18px rgba(240,165,0,.5);}
+.ni:not(.active):hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);}
+.ni svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ni::after{content:attr(data-tip);position:absolute;left:calc(100% + 13px);top:50%;transform:translateY(-50%) translateX(-6px);background:rgba(18,17,14,.97);border:1px solid rgba(255,255,255,.07);color:var(--white);font-family:var(--f);font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 13px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;}
+.ni:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
+
+/* shared */
+.label{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.label::before{content:'';display:block;width:22px;height:1.5px;background:var(--gold);}
+.stitle{font-size:clamp(34px,4.5vw,58px);font-weight:800;line-height:.95;letter-spacing:-1px;}
+.stitle em{font-style:italic;font-weight:300;color:var(--gold);}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+.btn-g{padding:13px 28px;background:var(--gold);color:#1a0e00;font-family:var(--f);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;border-radius:100px;text-decoration:none;display:inline-flex;align-items:center;transition:transform .3s,box-shadow .3s;}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(240,165,0,.35);}
+.btn-d{padding:13px 28px;background:transparent;color:var(--white);font-family:var(--f);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(255,255,255,.13);border-radius:100px;text-decoration:none;display:inline-flex;align-items:center;transition:border-color .3s,transform .3s;}
+.btn-d:hover{border-color:rgba(240,165,0,.5);transform:translateY(-3px);}
+footer{border-top:1px solid var(--border);padding:32px 7%;display:flex;align-items:center;justify-content:space-between;}
+.fbrand{font-size:14px;font-weight:800;color:var(--gold);font-style:italic;}
+.fsoc{display:flex;gap:10px;}
+.si{width:33px;height:33px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:10px;font-weight:700;transition:all .3s;}
+.si:hover{border-color:rgba(240,165,0,.5);color:var(--gold);transform:translateY(-3px);}
+.fcopy{font-size:10.5px;color:var(--muted);}
+
+/* ── PAGE HERO ── */
+.page-hero{
+  padding:120px 7% 70px;
+  position:relative;overflow:hidden;
+}
+.page-hero::before{
+  content:'';position:absolute;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,165,0,.07) 0%,transparent 65%);
+  top:-100px;right:5%;pointer-events:none;
+}
+.page-tag{font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:9px;}
+.page-tag::before{content:'';display:block;width:22px;height:1.5px;background:var(--gold);}
+.page-title{font-size:clamp(52px,8vw,110px);font-weight:800;line-height:.88;letter-spacing:-3px;color:var(--white);}
+.page-title em{font-style:italic;font-weight:300;color:var(--gold);}
+.page-sub{font-size:15px;color:var(--muted);margin-top:22px;max-width:480px;line-height:1.75;}
+
+/* ── ABOUT LAYOUT ── */
+.about-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:24px;
+}
+
+.about-wrap{
+  padding:70px 7% 90px;
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:80px;align-items:start;
+}
+.about-visual{position:relative;top:0;}
+.about-frame{
+  aspect-ratio:3/4;max-height:540px;
+  background:var(--card);border:1px solid var(--border);border-radius:24px;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.af-txt{font-size:100px;font-weight:800;font-style:italic;color:rgba(240,165,0,.07);user-select:none;}
+.about-badge{
+  position:absolute;bottom:-16px;right:-16px;
+  background:var(--gold);color:#1a0e00;border-radius:50%;
+  width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  box-shadow:0 14px 36px rgba(240,165,0,.4);
+}
+.about-badge strong{font-size:26px;font-weight:800;line-height:1;}
+.about-badge small{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+
+.about-content{}
+.about-content p{color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:18px;font-weight:400;}
+.about-content .highlight{color:var(--white);font-weight:600;}
+
+/* skills */
+.skills-wrap{margin-top:40px;}
+.skills-wrap h3{font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.sk{
+  padding:13px 16px;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);
+  display:flex;align-items:center;gap:10px;transition:border-color .3s,transform .3s;
+}
+.sk::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.sk:hover{border-color:rgba(240,165,0,.4);transform:translateX(4px);}
+
+/* info cards */
+.info-strip{
+  padding:60px 7%;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  border-top:1px solid var(--border);
+}
+.info-card{
+  padding:26px 24px;background:var(--card);border:1px solid var(--border);border-radius:18px;
+  transition:border-color .4s,transform .4s;cursor:default;
+}
+.info-card:hover{border-color:rgba(240,165,0,.25);transform:translateY(-5px);}
+.ic-num{font-size:42px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-2px;}
+.ic-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+.ic-desc{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.65;}
+
+/* cta */
+.cta-wrap{padding:80px 7%;text-align:center;position:relative;overflow:hidden;}
+.cta-wrap::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(240,165,0,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.cta-wrap h2{font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-1px;margin-bottom:16px;}
+.cta-wrap h2 em{font-style:italic;font-weight:300;color:var(--gold);}
+.cta-wrap p{color:var(--muted);font-size:15px;margin-bottom:32px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.75;}
+.cta-btns{display:flex;gap:12px;justify-content:center;}
+
+@media(max-width:960px){
+  body{padding-left:0;padding-bottom:80px;}
+  .sidenav{left:50%;top:auto;bottom:14px;transform:translateX(-50%);}
+  .pill{flex-direction:row;padding:10px 14px;border-radius:100px;}
+  .ni::after{display:none;}
+  .about-wrap{grid-template-columns:1fr;}
+  .info-strip{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+}
+
+/* ══ FOOTER ══════════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:40px 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;
+}
+footer::before{
+  content:'';position:absolute;top:0;left:7%;right:7%;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold) 30%,var(--gold) 70%,transparent);
+  opacity:.18;
+}
+.fbrand{
+  font-size:18px;font-weight:800;color:var(--gold);
+  letter-spacing:-0.5px;font-style:italic;
+}
+.fbrand span{
+  display:block;font-size:9px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:2px;
+}
+.fsoc{display:flex;gap:8px;}
+.si{
+  width:38px;height:38px;
+  border:1px solid var(--border);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;
+  background:var(--card);
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+}
+.si svg{width:17px;height:17px;fill:currentColor;}
+.si:hover{
+  border-color:rgba(240,165,0,.5);
+  color:var(--gold);
+  background:rgba(240,165,0,.07);
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(240,165,0,.15);
+}
+.fcopy{font-size:10px;color:var(--muted);letter-spacing:.5px;}
+body.light .si{background:rgba(0,0,0,.03);}
+body.light .si:hover{background:rgba(240,165,0,.08);}
+@media(max-width:960px){
+  footer{flex-direction:column;gap:20px;text-align:center;}
+  footer::before{left:0;right:0;}
+}
+.fcopy{font-size:10.5px;color:var(--muted);letter-spacing:.5px;}
+
+@media(max-width:960px){
+  body{padding-left:0;padding-bottom:80px;}
+  .sidenav{left:50%;top:auto;bottom:14px;transform:translateX(-50%);}
+  .pill{flex-direction:row;padding:10px 14px;border-radius:100px;}
+  .ni::after{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-r{display:none;}
+  .pgrid,.cgrid{grid-template-columns:1fr;}
+  .pc.feat{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+}
+
+/* ══ LOGO (top-left) ════════════════════════════════════ */
+.site-logo{
+  position:fixed;top:20px;left:16px;z-index:500;
+  width:46px;height:46px;
+  background:var(--pill-bg);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+  transition:transform .3s,box-shadow .3s;
+  text-decoration:none;overflow:hidden;
+}
+.site-logo:hover{transform:scale(1.08);box-shadow:0 10px 32px rgba(240,165,0,.25);}
+.site-logo img{
+  width:28px;height:28px;object-fit:contain;
+  /* invert dark logo so it shows on dark bg */
+  filter:invert(1) brightness(1.2);
+  transition:filter .3s;
+}
+/* theme-toggle button in nav */
+.theme-btn{
+  width:44px;height:44px;border-radius:50%;border:none;
+  background:transparent;color:rgba(255,255,255,.28);
+  display:flex;align-items:center;justify-content:center;transition:color .3s,background .3s;
+  position:relative;margin-top:6px;
+}
+.theme-btn:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);}
+.theme-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.theme-btn::after{
+  content:attr(data-tip);
+  position:absolute;left:calc(100% + 13px);top:50%;
+  transform:translateY(-50%) translateX(-6px);
+  background:rgba(18,17,14,.97);border:1px solid rgba(255,255,255,.07);
+  color:var(--white);font-family:var(--f);font-size:10.5px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:6px 13px;border-radius:8px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+}
+.theme-btn:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
+.icon-sun{display:none;}
+.icon-moon{display:block;}
+
+/* push body down so logo doesn't overlap content */
+body{padding-top:20px;}
+
+/* ══ LIGHT MODE ════════════════════════════════════════ */
+body.light{
+  --bg:#f5f2eb;
+  --surface:#edeae1;
+  --border:rgba(0,0,0,.09);
+  --white:#1a1916;
+  --muted:rgba(26,25,22,.52);
+  --card:rgba(0,0,0,.03);
+  --pill-bg:rgba(255,253,248,.92);
+  background:var(--bg);color:var(--white);
+}
+body.light #cur{background:var(--gold);}
+body.light #cur-ring{border-color:rgba(240,165,0,.4);}
+body.light .site-logo{
+  background:rgba(255,253,248,.95);
+  border-color:rgba(0,0,0,.1);
+  box-shadow:0 6px 24px rgba(0,0,0,.12);
+}
+body.light .site-logo img{
+  /* dark mode logo — remove invert for light bg so it shows naturally */
+  filter:none;
+}
+body.light .pill{
+  background:rgba(255,253,248,.95);
+  border-color:rgba(0,0,0,.1);
+  box-shadow:0 12px 44px rgba(0,0,0,.12);
+}
+body.light .ni{color:rgba(26,25,22,.35);}
+body.light .ni:not(.active):hover{background:rgba(0,0,0,.06);color:rgba(26,25,22,.7);}
+body.light .ni::after{
+  background:rgba(255,253,248,.98);
+  border-color:rgba(0,0,0,.08);
+  color:var(--white);
+}
+body.light .theme-btn{color:rgba(26,25,22,.35);}
+body.light .theme-btn:hover{background:rgba(0,0,0,.06);color:rgba(26,25,22,.7);}
+body.light .theme-btn::after{background:rgba(255,253,248,.98);border-color:rgba(0,0,0,.08);color:var(--white);}
+body.light .icon-sun{display:block;}
+body.light .icon-moon{display:none;}
+/* light mode text tweaks */
+body.light .hero-name .stk{-webkit-text-stroke-color:var(--gold);}
+body.light .btn-d{border-color:rgba(0,0,0,.15);color:var(--white);}
+body.light .btn-d:hover{border-color:rgba(240,165,0,.6);}
+body.light footer{border-top-color:var(--border);}
+body.light .divider{background:linear-gradient(to right,transparent,var(--border) 30%,var(--border) 70%,transparent);}
+/* responsive mobile — logo adjusts when nav moves bottom */
+@media(max-width:960px){
+  .site-logo{top:16px;left:16px;}
+  .theme-btn{margin-top:0;}
+}
+
+</style>
+</head>
+<body>
+<a href="index.html" class="site-logo" title="Angelene Guiao">
+  <img src="assets/images/logo.jpg" alt="AG Logo"/>
+</a>
+
+<div id="cur"></div><div id="cur-ring"></div>
+
+<aside class="sidenav">
+  <div class="pill">
+    <a class="ni" href="index.html" data-tip="Home"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg></a>
+    <a class="ni active" href="about_me.html" data-tip="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+    <a class="ni" href="portfolio.html" data-tip="Projects"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></a>
+    <a class="ni" href="resume.html" data-tip="Resume"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></a>
+    <a class="ni" href="contact.html" data-tip="Contact"><svg viewBox="0 0 24 24"><path d="M22 16.92V19a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013 4.18 2 2 0 015 2h2.09a2 2 0 012 1.72 12 12 0 00.57 2.57 2 2 0 01-.45 2.11L8.09 9.91A16 16 0 0014.09 15.9l1.51-1.12a2 2 0 012.11-.45 12 12 0 002.57.57A2 2 0 0122 16.92z"/></svg></a>
+      <!-- divider line -->
+    <div style="width:28px;height:1px;background:var(--border);margin:4px 0;"></div>
+    <!-- theme toggle -->
+    <button class="theme-btn" id="themeBtn" data-tip="Toggle Theme" aria-label="Toggle theme">
+      <!-- moon (dark mode) -->
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <!-- sun (light mode) -->
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</aside>
+
+<!-- PAGE HERO -->
+<div class="page-hero rv">
+  <div class="page-tag">About Me</div>
+  <h1 class="page-title">The person<br><em>behind the work</em></h1>
+  <p class="page-sub">Designer by eye, developer by craft — passionate about building things that look great and work even better.</p>
+</div>
+
+<!-- ABOUT SECTION -->
+<div class="about-wrap rv">
+  <div class="about-visual">
+  <div class="about-frame">
+    <img src="assets/images/ABOUT_ME.PNG" alt="Angelene photo" class="about-img">
+  </div>
+  <div class="about-badge">
+    <strong>UI</strong>
+    <small>Design<br>& Dev</small>
+  </div>
+</div>
+
+  <div class="about-content">
+    <p class="label">Who I Am</p>
+    <p>Hi! I'm <span class="highlight">Angelene Guiao</span> — a Front-End Web Developer and UI/UX Designer who loves creating digital experiences that are both visually compelling and easy to use.</p>
+    <p>I started with a curiosity for how beautiful websites are made, and that curiosity turned into a full-on obsession with design systems, clean code, and pixel-perfect interfaces.</p>
+    <p>Whether I'm building a responsive layout from scratch or designing an intuitive user flow in Figma, I bring the same level of care and attention to every detail. I believe good design isn't just how it looks — it's how it <span class="highlight">feels</span>.</p>
+    <p>When I'm not pushing pixels, you'll find me exploring design trends, experimenting with new CSS techniques, or leveling up my skills.</p>
+
+    <div class="skills-wrap">
+      <h3>Skills & Tools</h3>
+      <div class="skill-grid">
+        <div class="sk">HTML & CSS</div>
+        <div class="sk">JavaScript</div>
+        <div class="sk">Figma</div>
+        <div class="sk">UI Design</div>
+        <div class="sk">Responsive Design</div>
+        <div class="sk">Prototyping</div>
+        <div class="sk">UX Research</div>
+        <div class="sk">Design Systems</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK STATS -->
+<div class="info-strip rv">
+  <div class="info-card">
+    <div class="ic-num">3+</div>
+    <div class="ic-lbl">Projects Completed</div>
+    <p class="ic-desc">Real-world projects built from design concept to working product.</p>
+  </div>
+  <div class="info-card">
+    <div class="ic-num">2+</div>
+    <div class="ic-lbl">Years Learning</div>
+    <p class="ic-desc">Consistent study and practice in front-end development and UI design.</p>
+  </div>
+  <div class="info-card">
+    <div class="ic-num">10+</div>
+    <div class="ic-lbl">Certifications</div>
+    <p class="ic-desc">Certified in front-end development, UI/UX design, and responsive design.</p>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap rv">
+  <h2>Want to work <em>together?</em></h2>
+  <p>I'm open to freelance projects, collaborations, and opportunities that let me create great things.</p>
+  <div class="cta-btns">
+    <a href="contact.html" class="btn-g">Get In Touch</a>
+    <a href="resume.html" class="btn-d">View Resume</a>
+  </div>
+</div>
+
+<footer>
+  <div class="fbrand">
+    Angelene Guiao
+    <span>Front-End Developer · UI Designer</span>
+  </div>
+
+  <div class="fsoc">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/angelene.guiao" class="si" title="Facebook">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/geleneee__/" class="si" title="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+    </a>
+    <!-- GitHub -->
+    <a href="https://github.com/Aeji21" class="si" title="GitHub">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/angelene-guiao-355584376/" class="si" title="LinkedIn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </a>
+    <!-- Figma -->
+    <a href="https://www.figma.com/files/team/1415622000773329871/project/276310496?fuid=1415621998781031326" class="si" title="Figma">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 0 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+    </a>
+  </div>
+
+  <div class="fcopy">&#169; 2025 Angelene Guiao</div>
+</footer>
+
+<script>
+
+document.querySelectorAll('.rv').forEach(el=>new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:.08}).observe(el));
+
+/* theme toggle */
+(function(){
+  const btn=document.getElementById('themeBtn');
+  const saved=localStorage.getItem('ag-theme');
+  if(saved==='light') document.body.classList.add('light');
+  if(btn) btn.addEventListener('click',()=>{
+    document.body.classList.toggle('light');
+    localStorage.setItem('ag-theme', document.body.classList.contains('light')?'light':'dark');
+  });
+})();
+
+</script>
+</body>
+</html>

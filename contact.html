@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Angelene Guiao — Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,700&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0d0d0c;--border:rgba(255,255,255,.07);--gold:#f0a500;--white:#f0ede6;--muted:rgba(240,237,230,.42);--card:rgba(255,255,255,.03);--pill-bg:rgba(22,21,18,.9);--f:'Plus Jakarta Sans',sans-serif;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--f);
+  font-weight:400;
+  overflow-x:hidden;
+  padding-left:90px;
+}
+body::before{content:'';position:fixed;inset:0;z-index:-1;opacity:.028;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;}
+
+/* ── SIDE NAV ── */
+.sidenav{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:400;}
+.pill{background:var(--pill-bg);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.08);border-radius:50px;padding:14px 11px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 12px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05);}
+.ni{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:rgba(255,255,255,.28);position:relative;transition:color .3s,background .3s;}
+.ni.active{background:var(--gold);color:#1a0e00;box-shadow:0 4px 18px rgba(240,165,0,.5);}
+.ni:not(.active):hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);}
+.ni svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ni::after{content:attr(data-tip);position:absolute;left:calc(100% + 13px);top:50%;transform:translateY(-50%) translateX(-6px);background:rgba(18,17,14,.97);border:1px solid rgba(255,255,255,.07);color:var(--white);font-family:var(--f);font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 13px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;}
+.ni:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
+
+/* ── SHARED ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+footer{border-top:1px solid var(--border);padding:32px 7%;display:flex;align-items:center;justify-content:space-between;}
+.fbrand{font-size:14px;font-weight:800;color:var(--gold);font-style:italic;}
+.fsoc{display:flex;gap:10px;}
+.si-ico{width:33px;height:33px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:10px;font-weight:700;transition:all .3s;}
+.si-ico:hover{border-color:rgba(240,165,0,.5);color:var(--gold);transform:translateY(-3px);}
+.fcopy{font-size:10.5px;color:var(--muted);}
+
+/* ── PAGE HERO ── */
+.page-hero{
+  padding:120px 7% 50px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:60px;
+}
+.page-hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(240,165,0,.08) 0%,transparent 60%);top:-150px;right:-50px;pointer-events:none;animation:glow 9s ease-in-out infinite;}
+@keyframes glow{0%,100%{transform:translate(0,0);}50%{transform:translate(-30px,20px);}}
+.hero-text{flex:1;}
+.page-tag{font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:9px;}
+.page-tag::before{content:'';display:block;width:22px;height:1.5px;background:var(--gold);}
+.page-title{font-size:clamp(52px,8vw,110px);font-weight:800;line-height:.88;letter-spacing:-3px;}
+.page-title em{font-style:italic;font-weight:300;color:var(--gold);}
+.page-sub{font-size:15px;color:var(--muted);margin-top:22px;max-width:440px;line-height:1.75;}
+
+/* ── PIXEL PHOTO ── */
+.pixel-photo-wrap{
+  flex-shrink:0;
+  position:relative;
+  z-index:2;
+}
+.pixel-photo{
+  width:210px;height:210px;
+  border-radius:24px;
+  overflow:hidden;
+  border:2px solid rgba(240,165,0,.35);
+  background:#0d0d0c;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  box-shadow:
+    0 0 0 8px rgba(240,165,0,.06),
+    0 0 0 16px rgba(240,165,0,.03),
+    0 24px 60px rgba(0,0,0,.6);
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.pixel-photo:hover{
+  transform:scale(1.05) rotate(-1deg);
+  box-shadow:
+    0 0 0 10px rgba(240,165,0,.1),
+    0 0 0 20px rgba(240,165,0,.04),
+    0 30px 80px rgba(0,0,0,.7);
+}
+.pixel-photo img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:top center;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  display:block;
+}
+/* gold glow ring animation */
+.pixel-photo-wrap::after{
+  content:'';
+  position:absolute;inset:-4px;
+  border-radius:28px;
+  border:1px solid rgba(240,165,0,.15);
+  animation:pulse-ring 3s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes pulse-ring{
+  0%,100%{transform:scale(1);opacity:.5;}
+  50%{transform:scale(1.06);opacity:1;}
+}
+
+/* ── CONTACT LAYOUT ── */
+.contact-wrap{padding:60px 7% 90px;display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start;}
+
+/* INFO */
+.info-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:9px;}
+.info-label::before{content:'';display:block;width:22px;height:1.5px;background:var(--gold);}
+.contact-cards{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;}
+.cc-row{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:16px;text-decoration:none;color:var(--white);transition:border-color .3s,transform .3s;}
+.cc-row:hover{border-color:rgba(240,165,0,.3);transform:translateX(5px);}
+.cc-ico{width:42px;height:42px;border-radius:12px;flex-shrink:0;background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.2);display:flex;align-items:center;justify-content:center;}
+.cc-ico svg{width:18px;height:18px;stroke:var(--gold);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.cc-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+.cc-val{font-size:14px;font-weight:600;}
+.cc-arrow{margin-left:auto;color:var(--muted);font-size:16px;transition:transform .3s;}
+.cc-row:hover .cc-arrow{transform:translateX(3px);color:var(--gold);}
+.social-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:9px;}
+.social-label::before{content:'';display:block;width:22px;height:1.5px;background:var(--gold);}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;}
+.soc-btn{padding:10px 18px;background:var(--card);border:1px solid var(--border);border-radius:100px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;transition:all .3s;}
+.soc-btn:hover{border-color:rgba(240,165,0,.4);color:var(--gold);}
+
+/* FORM */
+.form-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:9px;}
+.form-label::before{content:'';display:block;width:22px;height:1.5px;background:var(--gold);}
+.cform{display:flex;flex-direction:column;gap:14px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+.field input,.field textarea{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;color:var(--white);font-family:var(--f);font-size:14px;font-weight:400;outline:none;transition:border-color .3s,box-shadow .3s;resize:none;}
+.field input:focus,.field textarea:focus{border-color:rgba(240,165,0,.4);box-shadow:0 0 0 3px rgba(240,165,0,.07);}
+.field input::placeholder,.field textarea::placeholder{color:rgba(240,237,230,.2);}
+.field textarea{min-height:140px;}
+.submit-btn{padding:15px 32px;background:var(--gold);color:#1a0e00;font-family:var(--f);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;border-radius:100px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;align-self:flex-start;transition:transform .3s,box-shadow .3s;}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(240,165,0,.35);}
+.success-msg{display:none;padding:16px 20px;background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.25);border-radius:14px;font-size:14px;font-weight:600;color:var(--gold);}
+
+/* ── LOGO ── */
+.site-logo{position:fixed;top:20px;left:16px;z-index:500;width:46px;height:46px;background:var(--pill-bg);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.08);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.5);transition:transform .3s,box-shadow .3s;text-decoration:none;overflow:hidden;}
+.site-logo:hover{transform:scale(1.08);box-shadow:0 10px 32px rgba(240,165,0,.25);}
+.site-logo img{width:28px;height:28px;object-fit:contain;filter:invert(1) brightness(1.2);}
+
+/* theme btn */
+.theme-btn{width:44px;height:44px;border-radius:50%;border:none;background:transparent;color:rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .3s,background .3s;position:relative;margin-top:6px;}
+.theme-btn:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);}
+.theme-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.theme-btn::after{content:attr(data-tip);position:absolute;left:calc(100% + 13px);top:50%;transform:translateY(-50%) translateX(-6px);background:rgba(18,17,14,.97);border:1px solid rgba(255,255,255,.07);color:var(--white);font-family:var(--f);font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 13px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;}
+.theme-btn:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
+.icon-sun{display:none;}
+.icon-moon{display:block;}
+
+/* ── LIGHT MODE ── */
+body.light{--bg:#f5f2eb;--border:rgba(0,0,0,.09);--white:#1a1916;--muted:rgba(26,25,22,.52);--card:rgba(0,0,0,.03);--pill-bg:rgba(255,253,248,.92);background:var(--bg);color:var(--white);}
+body.light .site-logo{background:rgba(255,253,248,.95);border-color:rgba(0,0,0,.1);}
+body.light .site-logo img{filter:none;}
+body.light .pill{background:rgba(255,253,248,.95);border-color:rgba(0,0,0,.1);}
+body.light .ni{color:rgba(26,25,22,.35);}
+body.light .ni:not(.active):hover{background:rgba(0,0,0,.06);color:rgba(26,25,22,.7);}
+body.light .icon-sun{display:block;}
+body.light .icon-moon{display:none;}
+body.light footer{border-top-color:var(--border);}
+body.light .pixel-photo{border-color:rgba(240,165,0,.4);background:#f5f2eb;}
+
+@media(max-width:960px){
+  body{padding-left:0;padding-bottom:80px;}
+  .sidenav{left:50%;top:auto;bottom:14px;transform:translateX(-50%);}
+  .pill{flex-direction:row;padding:10px 14px;border-radius:100px;}
+  .ni::after{display:none;}
+  .page-hero{flex-direction:column;align-items:flex-start;gap:32px;}
+  .pixel-photo{width:160px;height:160px;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .row2{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+  .site-logo{top:16px;left:16px;}
+  .theme-btn{margin-top:0;}
+}
+
+/* ══ FOOTER ══════════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:40px 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;
+}
+footer::before{
+  content:'';position:absolute;top:0;left:7%;right:7%;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold) 30%,var(--gold) 70%,transparent);
+  opacity:.18;
+}
+.fbrand{
+  font-size:18px;font-weight:800;color:var(--gold);
+  letter-spacing:-0.5px;font-style:italic;
+}
+.fbrand span{
+  display:block;font-size:9px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:2px;
+}
+.fsoc{display:flex;gap:8px;}
+.si{
+  width:38px;height:38px;
+  border:1px solid var(--border);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;
+  background:var(--card);
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+}
+.si svg{width:17px;height:17px;fill:currentColor;}
+.si:hover{
+  border-color:rgba(240,165,0,.5);
+  color:var(--gold);
+  background:rgba(240,165,0,.07);
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(240,165,0,.15);
+}
+.fcopy{font-size:10px;color:var(--muted);letter-spacing:.5px;}
+body.light .si{background:rgba(0,0,0,.03);}
+body.light .si:hover{background:rgba(240,165,0,.08);}
+@media(max-width:960px){
+  footer{flex-direction:column;gap:20px;text-align:center;}
+  footer::before{left:0;right:0;}
+}
+.fcopy{font-size:10.5px;color:var(--muted);letter-spacing:.5px;}
+
+@media(max-width:960px){
+  body{padding-left:0;padding-bottom:80px;}
+  .sidenav{left:50%;top:auto;bottom:14px;transform:translateX(-50%);}
+  .pill{flex-direction:row;padding:10px 14px;border-radius:100px;}
+  .ni::after{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-r{display:none;}
+  .pgrid,.cgrid{grid-template-columns:1fr;}
+  .pc.feat{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+}
+
+/* ══ FOOTER ══════════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:40px 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;
+}
+footer::before{
+  content:'';position:absolute;top:0;left:7%;right:7%;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold) 30%,var(--gold) 70%,transparent);
+  opacity:.18;
+}
+.fbrand{
+  font-size:18px;font-weight:800;color:var(--gold);
+  letter-spacing:-0.5px;font-style:italic;
+}
+.fbrand span{
+  display:block;font-size:9px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:2px;
+}
+.fsoc{display:flex;gap:8px;}
+.si{
+  width:38px;height:38px;
+  border:1px solid var(--border);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;
+  background:var(--card);
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+}
+.si svg{width:17px;height:17px;fill:currentColor;}
+.si:hover{
+  border-color:rgba(240,165,0,.5);
+  color:var(--gold);
+  background:rgba(240,165,0,.07);
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(240,165,0,.15);
+}
+.fcopy{font-size:10px;color:var(--muted);letter-spacing:.5px;}
+body.light .si{background:rgba(0,0,0,.03);}
+body.light .si:hover{background:rgba(240,165,0,.08);}
+@media(max-width:960px){
+  footer{flex-direction:column;gap:20px;text-align:center;}
+  footer::before{left:0;right:0;}
+}
+.fcopy{font-size:10.5px;color:var(--muted);letter-spacing:.5px;}
+
+@media(max-width:960px){
+  body{padding-left:0;padding-bottom:80px;}
+  .sidenav{left:50%;top:auto;bottom:14px;transform:translateX(-50%);}
+  .pill{flex-direction:row;padding:10px 14px;border-radius:100px;}
+  .ni::after{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-r{display:none;}
+  .pgrid,.cgrid{grid-template-columns:1fr;}
+  .pc.feat{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+}
+
+</style>
+</head>
+<body>
+
+<a href="index.html" class="site-logo" title="Angelene Guiao">
+  <img src="assets/images/logo.jpg" alt="AG Logo"/>
+</a>
+
+<aside class="sidenav">
+  <div class="pill">
+    <a class="ni" href="index.html" data-tip="Home"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg></a>
+    <a class="ni" href="about_me.html" data-tip="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+    <a class="ni" href="portfolio.html" data-tip="Projects"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></a>
+    <a class="ni" href="resume.html" data-tip="Resume"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></a>
+    <a class="ni active" href="contact.html" data-tip="Contact"><svg viewBox="0 0 24 24"><path d="M22 16.92V19a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013 4.18 2 2 0 015 2h2.09a2 2 0 012 1.72 12 12 0 00.57 2.57 2 2 0 01-.45 2.11L8.09 9.91A16 16 0 0014.09 15.9l1.51-1.12a2 2 0 012.11-.45 12 12 0 002.57.57A2 2 0 0122 16.92z"/></svg></a>
+    <div style="width:28px;height:1px;background:var(--border);margin:4px 0;"></div>
+    <button class="theme-btn" id="themeBtn" data-tip="Toggle Theme" aria-label="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</aside>
+
+<!-- HERO — text left, pixel photo right -->
+<div class="page-hero rv">
+  <div class="hero-text">
+    <div class="page-tag">Contact</div>
+    <h1 class="page-title">Let's work<br><em>together</em></h1>
+    <p class="page-sub">Have a project in mind? I'd love to hear about it. Send me a message and I'll get back to you.</p>
+  </div>
+  <div class="pixel-photo-wrap">
+    <div class="pixel-photo">
+      <img src="assets/images/profile_pixel.png" alt="Angelene Guiao — pixel art"/>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT BODY -->
+<div class="contact-wrap">
+
+ <div class="info-side rv">
+  <div class="info-label">Get In Touch</div>
+  <div class="contact-cards">
+
+    <a href="mailto:angeleneguiao04@gmail.com" class="cc-row">
+      <div class="cc-ico">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div>
+        <div class="cc-label">Email</div>
+        <div class="cc-val">angeleneguiao04@gmail.com</div>
+      </div>
+      <div class="cc-arrow">→</div>
+    </a>
+
+    <a href="https://www.linkedin.com/in/angelene-guiao-355584376/" target="_blank" rel="noopener" class="cc-row">
+      <div class="cc-ico">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div>
+        <div class="cc-label">LinkedIn</div>
+        <div class="cc-val">linkedin.com/in/angelene</div>
+      </div>
+      <div class="cc-arrow">→</div>
+    </a>
+
+    <a href="https://github.com/Aeji21" target="_blank" rel="noopener" class="cc-row">
+      <div class="cc-ico">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+      </div>
+      <div>
+        <div class="cc-label">GitHub</div>
+        <div class="cc-val">github.com/angelene</div>
+      </div>
+      <div class="cc-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="info-side rv">
+  <div class="social-label">Follow Me</div>
+
+  <div class="social-row">
+    <a href="https://www.facebook.com/angelene.guiao"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="soc-btn">Facebook</a>
+
+    <a href="https://www.instagram.com/geleneee__/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="soc-btn">Instagram</a>
+
+    <a href="https://www.figma.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="soc-btn">Figma</a>
+  </div>
+</div>
+
+  
+</div>
+
+  <div class="form-side rv" style="transition-delay:.1s">
+  <div class="form-label">Send a Message</div>
+
+  <form class="cform" id="cform">
+
+    <div class="row2">
+      <div class="field">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Your name" required>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="your@email.com" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Subject</label>
+      <input type="text" name="subject" placeholder="What's this about?" required>
+    </div>
+
+    <div class="field">
+      <label>Message</label>
+      <textarea name="message" placeholder="Tell me about your project..." required></textarea>
+    </div>
+
+    <div class="success-msg" id="smsg">
+      ✓ Message sent! I'll get back to you soon.
+    </div>
+
+    <button type="submit" class="submit-btn">
+      Send Message
+    </button>
+
+  </form>
+</div>
+
+
+</div>
+
+<footer>
+  <div class="fbrand">
+    Angelene Guiao
+    <span>Front-End Developer · UI Designer</span>
+  </div>
+
+  <div class="fsoc">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/angelene.guiao" class="si" title="Facebook">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/geleneee__/" class="si" title="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+    </a>
+    <!-- GitHub -->
+    <a href="https://github.com/Aeji21" class="si" title="GitHub">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/angelene-guiao-355584376/" class="si" title="LinkedIn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </a>
+    <!-- Figma -->
+    <a href="https://www.figma.com/files/team/1415622000773329871/project/276310496?fuid=1415621998781031326" class="si" title="Figma">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 0 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+    </a>
+  </div>
+
+  <div class="fcopy">&#169; 2025 Angelene Guiao</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+// THEME TOGGLE
+const btn = document.getElementById('themeBtn');
+btn.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+});
+
+// REVEAL ANIMATION
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('on');
+    }
+  });
+});
+
+document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+
+emailjs.init("4vLNCehiADaBmEeAM");
+
+const form = document.getElementById("cform");
+const msg = document.getElementById("smsg");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  emailjs.sendForm("service_3fhprnt", "template_l2xy8yq", form)
+    .then(function(response){
+      console.log("SUCCESS!", response.status, response.text);
+      msg.style.display = "block";
+      form.reset();
+    })
+    .catch(function(error){
+      console.log("FAILED...", error);
+      alert("Failed to send message. Check console.");
+    });
+});
+
+</script>
+
+
+</body>
+</html>

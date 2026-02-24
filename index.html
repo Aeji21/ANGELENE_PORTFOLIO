@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Angelene Guiao — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,700&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg"/>
+<style>
+/* ══ SHARED BASE ══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0d0d0c;
+  --surface:#161614;
+  --border:rgba(255,255,255,.07);
+  --gold:#f0a500;
+  --gold-glow:rgba(240,165,0,.18);
+  --white:#f0ede6;
+  --muted:rgba(240,237,230,.42);
+  --card:rgba(255,255,255,.03);
+  --pill-bg:rgba(22,21,18,.9);
+  --f:'Plus Jakarta Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--f);
+  font-weight:400;
+  overflow-x:hidden;
+  padding-left:90px;
+  /* REMOVED padding-top:20px — was causing top gap */
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;opacity:.028;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:220px;
+}
+
+/* ══ SIDE NAV ══════════════════════════════════════════ */
+.sidenav{
+  position:fixed;left:16px;top:50%;transform:translateY(-50%);
+  z-index:400;
+}
+.pill{
+  background:var(--pill-bg);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:50px;
+  padding:14px 11px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  box-shadow:0 12px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.ni{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;color:rgba(255,255,255,.28);
+  position:relative;transition:color .3s,background .3s;
+}
+.ni.active{background:var(--gold);color:#1a0e00;box-shadow:0 4px 18px rgba(240,165,0,.5);}
+.ni:not(.active):hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);}
+.ni svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ni::after{
+  content:attr(data-tip);
+  position:absolute;left:calc(100% + 13px);top:50%;
+  transform:translateY(-50%) translateX(-6px);
+  background:rgba(18,17,14,.97);border:1px solid rgba(255,255,255,.07);
+  color:var(--white);font-family:var(--f);font-size:10.5px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:6px 13px;border-radius:8px;white-space:nowrap;
+  opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;
+}
+.ni:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
+
+/* ══ BUTTONS ══════════════════════════════════════════ */
+.btn-g{
+  padding:13px 28px;background:var(--gold);color:#1a0e00;
+  font-family:var(--f);font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  border:none;border-radius:100px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;
+  transition:transform .3s,box-shadow .3s,background .3s;
+}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(240,165,0,.35);}
+.btn-d{
+  padding:13px 28px;background:transparent;color:var(--white);
+  font-family:var(--f);font-size:12px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.13);border-radius:100px;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+  transition:border-color .3s,transform .3s;
+}
+.btn-d:hover{border-color:rgba(240,165,0,.5);transform:translateY(-3px);}
+
+/* ══ SECTION LABELS ════════════════════════════════════ */
+.label{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+.label::before{content:'';display:block;width:22px;height:1.5px;background:var(--gold);}
+.stitle{font-size:clamp(34px,4.5vw,58px);font-weight:800;line-height:.95;letter-spacing:-1px;}
+.stitle em{font-style:italic;font-weight:300;color:var(--gold);}
+.divider{height:1px;margin:0 7%;background:linear-gradient(to right,transparent,var(--border) 30%,var(--border) 70%,transparent);}
+
+/* ══ REVEAL ════════════════════════════════════════════ */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+
+/* ═══════════════════════════════════════════════════════
+   HOME PAGE SPECIFIC
+═══════════════════════════════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1.15fr .85fr;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,165,0,.08) 0%,transparent 60%);
+  top:-180px;left:-80px;pointer-events:none;
+  animation:glow 9s ease-in-out infinite;
+}
+@keyframes glow{0%,100%{transform:translate(0,0)scale(1);}50%{transform:translate(50px,40px)scale(1.07);}}
+
+.hero-l{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 5% 80px 7%;position:relative;z-index:2;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pd 2s infinite;}
+@keyframes pd{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(1.7);}}
+
+.hero-name{
+  font-size:clamp(60px,9vw,136px);
+  font-weight:800;line-height:.88;letter-spacing:-3px;
+  color:var(--white);
+}
+.hero-name .stk{color:transparent;-webkit-text-stroke:2px var(--gold);}
+.hero-name .it{font-style:italic;font-weight:300;color:var(--gold);letter-spacing:-2px;}
+
+.hero-role{
+  margin:26px 0 20px;font-size:12.5px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:12px;
+}
+.hero-role::before,.hero-role::after{content:'';flex:0 0 20px;height:1px;background:var(--border);}
+
+.hero-desc{
+  max-width:390px;color:var(--muted);font-size:15px;line-height:1.8;
+  margin-bottom:38px;font-weight:400;
+}
+.hero-btns{display:flex;gap:12px;}
+
+/* right side */
+.hero-r{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-end;
+  padding:110px 7% 80px 40px;gap:24px;position:relative;z-index:2;
+}
+.big-txt{
+  font-size:clamp(50px,7vw,96px);font-weight:800;line-height:.88;
+  text-align:right;color:rgba(255,255,255,.04);letter-spacing:-2px;user-select:none;
+}
+.big-txt span{font-style:italic;font-weight:300;color:rgba(240,165,0,.09);}
+
+/* ══ STATS ══════════════════════════════════════════════ */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.stat{
+  padding:20px 22px;text-align:right;
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  backdrop-filter:blur(10px);
+  position:relative;overflow:hidden;
+  transition:border-color .4s,transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.stat:hover{border-color:rgba(240,165,0,.3);transform:translateY(-4px);}
+.stat::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.stat:hover::before{opacity:1;}
+.stat-ico{position:absolute;top:14px;left:16px;font-size:15px;opacity:.35;}
+.sn{display:block;font-size:32px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-1px;}
+.sl{display:block;font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:5px;}
+.stat-sub{display:block;font-size:9px;color:rgba(240,165,0,.45);font-weight:500;margin-top:3px;font-style:italic;}
+
+/* ══ HERO PHOTO ══════════════════════════════════════════ */
+.hero-photo-wrap{
+  position:absolute;
+  top:50%;
+  right:6%;
+  transform:translateY(-52%);
+  z-index:10;
+  pointer-events:none;
+}
+.hero-photo{
+  width:320px;height:460px;
+  background:transparent;
+  overflow:visible;
+  position:relative;
+  border:none;
+  box-shadow:none;
+}
+.hero-photo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center top;
+  display:block;
+}
+.hero-photo::after{display:none;}
+
+.stats{
+  margin-top:auto;
+  position:relative;
+  z-index:5;
+}
+
+/* ══ TECH STACK SECTION ══════════════════════════════════ */
+.tech-sec{
+  padding:56px 7%;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.tech-title{
+  text-align:center;
+  font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:28px;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+}
+.tech-title::before,.tech-title::after{content:'\2736';color:var(--gold);font-size:11px;}
+.tech-title em{color:var(--gold);font-style:normal;}
+.tech-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+.ttab{
+  padding:9px 20px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  border-radius:100px;
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);cursor:default;
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+}
+.ttab:hover{background:rgba(240,165,0,.08);border-color:rgba(240,165,0,.35);color:var(--gold);transform:translateY(-2px);}
+.ttab.active{background:var(--gold);border-color:var(--gold);color:#1a0e00;box-shadow:0 4px 18px rgba(240,165,0,.3);}
+
+/* project cards */
+.proj-sec{padding:90px 7%;}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:46px;}
+.ph a{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:7px;transition:color .3s;}
+.ph a:hover{color:var(--gold);}
+.ph a span{display:inline-block;transition:transform .3s;}
+.ph a:hover span{transform:translateX(4px);}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.pc{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;transition:border-color .4s,transform .4s cubic-bezier(.2,.8,.2,1);}
+.pc:hover{border-color:rgba(240,165,0,.3);transform:translateY(-7px);}
+.pc.feat{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;min-height:300px;}
+.ci{background:#141412;position:relative;overflow:hidden;min-height:200px;display:flex;align-items:center;justify-content:center;}
+.ci::before{content:'';position:absolute;top:0;left:0;right:0;height:26px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.04);}
+.ci::after{content:'\25CF \25CF \25CF';position:absolute;top:7px;left:11px;font-size:7px;letter-spacing:4px;color:rgba(255,255,255,.15);}
+.ci-lbl{font-size:58px;font-weight:800;letter-spacing:3px;font-style:italic;color:rgba(240,165,0,.07);margin-top:14px;user-select:none;transition:transform .6s;}
+.pc:hover .ci-lbl{transform:scale(1.06);}
+.cb{padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;}
+.cn{font-size:52px;font-weight:800;color:rgba(255,255,255,.04);line-height:1;margin-bottom:auto;letter-spacing:-2px;}
+.ct{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.ctitle{font-size:20px;font-weight:700;margin-bottom:10px;line-height:1.2;}
+.cdesc{color:var(--muted);font-size:13.5px;line-height:1.75;margin-bottom:18px;}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+.tag{padding:4px 11px;background:rgba(240,165,0,.07);border:1px solid rgba(240,165,0,.18);border-radius:100px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);}
+.clinks{display:flex;gap:9px;}
+.lb{padding:9px 18px;border-radius:100px;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;font-family:var(--f);transition:all .3s;}
+.lb.y{background:var(--gold);color:#1a0e00;border:none;}
+.lb.y:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(240,165,0,.3);}
+.lb.o{background:transparent;color:var(--white);border:1px solid var(--border);}
+.lb.o:hover{border-color:rgba(240,165,0,.4);}
+.pc.sm .ci{min-height:170px;}
+.pc.sm .ci-lbl{font-size:46px;}
+.pc.sm .cb{padding:20px 24px;}
+
+/* cert cards */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;}
+.cc{padding:24px 22px;background:var(--card);border:1px solid var(--border);border-radius:18px;position:relative;overflow:hidden;cursor:default;transition:border-color .4s,transform .4s cubic-bezier(.2,.8,.2,1);}
+.cc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s;}
+.cc:hover{border-color:rgba(240,165,0,.28);transform:translateY(-6px);}
+.cc:hover::before{opacity:1;}
+.cc-ico{width:38px;height:38px;background:rgba(240,165,0,.09);border:1px solid rgba(240,165,0,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px;}
+.cc h4{font-size:15px;font-weight:700;margin-bottom:4px;line-height:1.3;}
+.cc-iss{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;}
+
+/* ══ FOOTER ══════════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:40px 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;
+}
+footer::before{
+  content:'';position:absolute;top:0;left:7%;right:7%;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold) 30%,var(--gold) 70%,transparent);
+  opacity:.18;
+}
+.fbrand{
+  font-size:18px;font-weight:800;color:var(--gold);
+  letter-spacing:-0.5px;font-style:italic;
+}
+.fbrand span{
+  display:block;font-size:9px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:2px;
+}
+.fsoc{display:flex;gap:8px;}
+.si{
+  width:38px;height:38px;
+  border:1px solid var(--border);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;
+  background:var(--card);
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+}
+.si svg{width:17px;height:17px;fill:currentColor;}
+.si:hover{
+  border-color:rgba(240,165,0,.5);
+  color:var(--gold);
+  background:rgba(240,165,0,.07);
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(240,165,0,.15);
+}
+body.light .si{background:rgba(0,0,0,.03);}
+body.light .si:hover{background:rgba(240,165,0,.08);}
+@media(max-width:960px){
+  footer{flex-direction:column;gap:20px;text-align:center;}
+  footer::before{left:0;right:0;}
+}
+.fcopy{font-size:10.5px;color:var(--muted);letter-spacing:.5px;}
+
+/* ══ LOGO ════════════════════════════════════════════════ */
+.site-logo{position:fixed;top:20px;left:16px;z-index:500;width:46px;height:46px;background:var(--pill-bg);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.08);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.5);transition:transform .3s,box-shadow .3s;text-decoration:none;overflow:hidden;}
+.site-logo:hover{transform:scale(1.08);box-shadow:0 10px 32px rgba(240,165,0,.25);}
+.site-logo img{width:28px;height:28px;object-fit:contain;filter:invert(1) brightness(1.2);transition:filter .3s;}
+
+/* theme toggle */
+.theme-btn{width:44px;height:44px;border-radius:50%;border:none;background:transparent;color:rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .3s,background .3s;position:relative;margin-top:6px;}
+.theme-btn:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);}
+.theme-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.theme-btn::after{content:attr(data-tip);position:absolute;left:calc(100% + 13px);top:50%;transform:translateY(-50%) translateX(-6px);background:rgba(18,17,14,.97);border:1px solid rgba(255,255,255,.07);color:var(--white);font-family:var(--f);font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 13px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;}
+.theme-btn:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
+.icon-sun{display:none;}
+.icon-moon{display:block;}
+
+/* ══ LIGHT MODE ══════════════════════════════════════════ */
+body.light{--bg:#f5f2eb;--surface:#edeae1;--border:rgba(0,0,0,.09);--white:#1a1916;--muted:rgba(26,25,22,.52);--card:rgba(0,0,0,.03);--pill-bg:rgba(255,253,248,.92);background:var(--bg);color:var(--white);}
+body.light .site-logo{background:rgba(255,253,248,.95);border-color:rgba(0,0,0,.1);box-shadow:0 6px 24px rgba(0,0,0,.12);}
+body.light .site-logo img{filter:none;}
+body.light .pill{background:rgba(255,253,248,.95);border-color:rgba(0,0,0,.1);box-shadow:0 12px 44px rgba(0,0,0,.12);}
+body.light .ni{color:rgba(26,25,22,.35);}
+body.light .ni:not(.active):hover{background:rgba(0,0,0,.06);color:rgba(26,25,22,.7);}
+body.light .ni::after{background:rgba(255,253,248,.98);border-color:rgba(0,0,0,.08);color:var(--white);}
+body.light .theme-btn{color:rgba(26,25,22,.35);}
+body.light .theme-btn:hover{background:rgba(0,0,0,.06);color:rgba(26,25,22,.7);}
+body.light .theme-btn::after{background:rgba(255,253,248,.98);border-color:rgba(0,0,0,.08);color:var(--white);}
+body.light .icon-sun{display:block;}
+body.light .icon-moon{display:none;}
+body.light .hero-name .stk{-webkit-text-stroke-color:var(--gold);}
+body.light .btn-d{border-color:rgba(0,0,0,.15);color:var(--white);}
+body.light .btn-d:hover{border-color:rgba(240,165,0,.6);}
+body.light footer{border-top-color:var(--border);}
+body.light .divider{background:linear-gradient(to right,transparent,var(--border) 30%,var(--border) 70%,transparent);}
+body.light .ttab{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1);}
+body.light .ttab:hover{background:rgba(240,165,0,.1);border-color:rgba(240,165,0,.4);color:var(--gold);}
+body.light .ttab.active{background:var(--gold);border-color:var(--gold);color:#1a0e00;}
+body.light .tech-title{color:rgba(26,25,22,.4);}
+body.light .hero-photo img{filter:sepia(10%) saturate(95%) brightness(0.98) contrast(1.03);}
+
+/* ══ STATUS BADGE ════════════════════════════════════════ */
+.status-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;background:rgba(240,165,0,.06);border:1px solid rgba(240,165,0,.2);border-radius:100px;font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;}
+.status-badge .dot{margin:0;}
+
+/* ══ SLIDESHOW ══ */
+.ci{
+  background:#0d0d0c;
+  position:relative;overflow:hidden;
+  height:240px;
+}
+.pc.feat .ci{min-height:340px;}
+.ci-slides{
+  display:flex;width:100%;height:100%;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+}
+.ci-slide{
+  flex:0 0 100%;width:100%;height:100%;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  background:#0d0d0c;
+  overflow:hidden;
+}
+.ci-slide img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  opacity:0.9;
+  transition:transform .6s ease;
+}
+.pc:hover .ci-slide img{transform:scale(1.04);}
+.ci-lbl{
+  font-size:58px;font-weight:800;letter-spacing:3px;font-style:italic;
+  color:rgba(240,165,0,.07);user-select:none;
+  position:absolute;
+}
+.ci-dots{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  display:flex;gap:6px;z-index:10;
+}
+.ci-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.25);border:none;padding:0;cursor:pointer;
+  transition:background .3s,transform .3s;
+}
+.ci-dot.active{background:var(--gold);transform:scale(1.3);}
+.ci-prev,.ci-next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.7);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:10;
+  opacity:0;transition:opacity .3s,background .3s;
+  font-size:12px;line-height:1;
+}
+.ci-prev{left:10px;}
+.ci-next{right:10px;}
+.ci:hover .ci-prev,.ci:hover .ci-next{opacity:1;}
+.ci-prev:hover,.ci-next:hover{background:rgba(240,165,0,.3);border-color:var(--gold);}
+.ci::before{content:'';position:absolute;top:0;left:0;right:0;height:26px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.04);z-index:5;}
+.ci::after{content:'\25CF \25CF \25CF';position:absolute;top:7px;left:11px;font-size:7px;letter-spacing:4px;color:rgba(255,255,255,.2);z-index:6;pointer-events:none;}
+.ci-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+  background:linear-gradient(135deg,#141412 0%,#1a1917 100%);
+}
+.ci-placeholder-icon{font-size:36px;opacity:.15;}
+.ci-placeholder-text{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.15);}
+
+.coming-card{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:36px 24px;
+}
+.coming-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:blur(8px) brightness(0.6);
+  transform:scale(1.1);
+}
+.coming-content{
+  position:relative;
+  z-index:2;
+}
+
+/* ══ MOBILE ══════════════════════════════════════════════ */
+@media(max-width:960px){
+  body{
+    padding-left:0;
+    padding-bottom:80px;
+    /* NO padding-top here — hero handles its own vertical centering */
+  }
+  .sidenav{left:50%;top:auto;bottom:14px;transform:translateX(-50%);}
+  .pill{flex-direction:row;padding:10px 14px;border-radius:100px;}
+  .ni::after{display:none;}
+  .hero{
+    grid-template-columns:1fr;
+    min-height:unset; /* let content dictate height on mobile */
+    height:auto;
+  }
+  .hero-l{
+    padding:80px 6% 60px 6%;
+    justify-content:flex-start;
+  }
+  .hero-r{display:none;}
+  .pgrid,.cgrid{grid-template-columns:1fr;}
+  .pc.feat{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+  .site-logo{top:16px;left:16px;}
+  .theme-btn{margin-top:0;}
+}
+</style>
+</head>
+<body>
+<a href="index.html" class="site-logo" title="Angelene Guiao">
+  <img src="assets/images/logo.jpg" alt="AG Logo"/>
+</a>
+
+<!-- SIDE NAV -->
+<aside class="sidenav">
+  <div class="pill">
+    <a class="ni active" href="index.html" data-tip="Home">
+      <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    </a>
+    <a class="ni" href="about_me.html" data-tip="About">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </a>
+    <a class="ni" href="portfolio.html" data-tip="Projects">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    </a>
+    <a class="ni" href="resume.html" data-tip="Resume">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+    </a>
+    <a class="ni" href="contact.html" data-tip="Contact">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92V19a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013 4.18 2 2 0 015 2h2.09a2 2 0 012 1.72 12 12 0 00.57 2.57 2 2 0 01-.45 2.11L8.09 9.91A16 16 0 0014.09 15.9l1.51-1.12a2 2 0 012.11-.45 12 12 0 002.57.57A2 2 0 0122 16.92z"/></svg>
+    </a>
+    <div style="width:28px;height:1px;background:var(--border);margin:4px 0;"></div>
+    <button class="theme-btn" id="themeBtn" data-tip="Toggle Theme" aria-label="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</aside>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="status-badge">
+      <span class="dot"></span>
+      Open to opportunities
+    </div>
+    <h1 class="hero-name">
+      I'M<br>
+      <span class="stk">ANGEL</span><span class="it">ENE</span>
+    </h1>
+    <div class="hero-role">Front-End Developer &#183; UI Designer</div>
+    <p class="hero-desc">I craft digital spaces that feel as good as they look &#8212; where thoughtful design meets code that actually works.</p>
+    <div class="hero-btns">
+      <a href="portfolio.html" class="btn-g">View My Work</a>
+      <a href="contact.html" class="btn-d">Let's Talk</a>
+    </div>
+  </div>
+
+  <div class="hero-r">
+    <div class="big-txt">UI<br><span>DESIGN</span><br>&amp;<br><span>DEV</span></div>
+  </div>
+</section>
+
+<!-- TECH STACK & SKILLS -->
+<div class="tech-sec rv">
+  <div class="tech-title">My Tech <em>Stack &amp; Skills</em></div>
+  <div class="tech-tabs">
+    <span class="ttab active">HTML</span>
+    <span class="ttab">CSS</span>
+    <span class="ttab">JavaScript</span>
+    <span class="ttab">Responsive Design</span>
+    <span class="ttab">UI/UX Design</span>
+    <span class="ttab">Figma</span>
+    <span class="ttab">Wireframing</span>
+    <span class="ttab">Prototyping</span>
+    <span class="ttab">Design Systems</span>
+    <span class="ttab">Git &amp; GitHub</span>
+    <span class="ttab">Web Accessibility</span>
+    <span class="ttab">Python</span>
+    <span class="ttab">Java</span>
+    <span class="ttab">SEO</span>
+  </div>
+</div>
+
+<!-- FEATURED PROJECTS -->
+<section class="proj-sec rv" id="projects">
+  <div class="ph">
+    <div>
+      <p class="label">Selected Work</p>
+      <h2 class="stitle">Featured <em>Projects</em></h2>
+    </div>
+    <a href="portfolio.html">All Projects <span>&#8594;</span></a>
+  </div>
+  <div class="pgrid">
+
+    <!-- PROJECT 1 — FEATURED (full width) -->
+    <div class="pc feat">
+      <div class="ci" data-slideshow>
+        <div class="ci-slides">
+          <div class="ci-slide">
+            <img src="assets/images/AFFORDALABAS_HOME.png" alt="Task Manager screenshot 1"
+              onerror="this.style.display='none';this.parentElement.querySelector('.ci-placeholder').style.display='flex'">
+            <div class="ci-placeholder" style="display:none;position:absolute;inset:0;">
+              <div class="ci-placeholder-icon">&#128248;</div>
+            </div>
+          </div>
+          <div class="ci-slide">
+            <img src="assets/images/AFFORDALABAS_BOOK.png" alt="Task Manager screenshot 2"
+              onerror="this.style.display='none';this.parentElement.querySelector('.ci-placeholder').style.display='flex'">
+            <div class="ci-placeholder" style="display:none;position:absolute;inset:0;">
+              <div class="ci-placeholder-icon">&#128248;</div>
+              <div class="ci-placeholder-text">Add project1-slide2.jpg</div>
+            </div>
+          </div>
+          <div class="ci-slide">
+            <img src="assets/images/AFFORDALABAS_ABOUT.png" alt="Task Manager screenshot 3"
+              onerror="this.style.display='none';this.parentElement.querySelector('.ci-placeholder').style.display='flex'">
+            <div class="ci-placeholder" style="display:none;position:absolute;inset:0;">
+              <div class="ci-placeholder-icon">&#128248;</div>
+              <div class="ci-placeholder-text">Add project1-slide3.jpg</div>
+            </div>
+          </div>
+        </div>
+        <button class="ci-prev">&#8249;</button>
+        <button class="ci-next">&#8250;</button>
+        <div class="ci-dots">
+          <button class="ci-dot active"></button>
+          <button class="ci-dot"></button>
+          <button class="ci-dot"></button>
+        </div>
+      </div>
+      <div class="cb">
+        <div class="cn">01</div>
+        <div>
+          <p class="ct">Web Application</p>
+          <h3 class="ctitle">Affordalabs Appointment Booking System</h3>
+          <p class="cdesc">An appointment booking system designed for Affordalabs that allows patients to schedule diagnostic services online, manage bookings, and receive confirmations. The system includes an admin dashboard for managing appointments and improving clinic workflow efficiency.</p>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">MySQL</span>
+          </div>
+          <div class="clinks"><a href="https://affordalabs.com.ph/" class="lb y">Live Preview</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 — small -->
+    <div class="pc sm">
+      <div class="ci" data-slideshow>
+        <div class="ci-slides">
+          <div class="ci-slide">
+            <img src="assets/images/STARSEAT_HOME.png" alt="E-Commerce UI 1"
+              onerror="this.style.display='none';this.parentElement.querySelector('.ci-placeholder').style.display='flex'">
+            <div class="ci-placeholder" style="display:none;position:absolute;inset:0;">
+              <div class="ci-placeholder-icon">&#128248;</div>
+              <div class="ci-placeholder-text">Add project2-slide1.jpg</div>
+            </div>
+          </div>
+          <div class="ci-slide">
+            <img src="assets/images/STARSEAT_FEATURES.png" alt="E-Commerce UI 2"
+              onerror="this.style.display='none';this.parentElement.querySelector('.ci-placeholder').style.display='flex'">
+            <div class="ci-placeholder" style="display:none;position:absolute;inset:0;">
+              <div class="ci-placeholder-icon">&#128248;</div>
+              <div class="ci-placeholder-text">Add project2-slide2.jpg</div>
+            </div>
+          </div>
+          <div class="ci-slide">
+            <img src="assets/images/STARSEAT_SERVICES.png" alt="E-Commerce UI 3"
+              onerror="this.style.display='none';this.parentElement.querySelector('.ci-placeholder').style.display='flex'">
+            <div class="ci-placeholder" style="display:none;position:absolute;inset:0;">
+              <div class="ci-placeholder-icon">&#128248;</div>
+              <div class="ci-placeholder-text">Add project2-slide3.jpg</div>
+            </div>
+          </div>
+        </div>
+        <button class="ci-prev">&#8249;</button>
+        <button class="ci-next">&#8250;</button>
+        <div class="ci-dots">
+          <button class="ci-dot active"></button>
+          <button class="ci-dot"></button>
+          <button class="ci-dot"></button>
+        </div>
+      </div>
+      <div class="cb">
+        <p class="ct">BUSINESS WEBSITE</p>
+        <h3 class="ctitle">E-Commerce Website — Star Seat Auto Cover</h3>
+        <p class="cdesc">Built a responsive business website using WordPress CMS and Elementor to showcase car seat cover products and services. Focused on clean layout, smooth navigation, and mobile responsiveness while applying UI/UX best practices to improve user experience and support business goals.</p>
+        <div class="tags">
+          <span class="tag">WordPress</span>
+          <span class="tag">Elementor</span>
+          <span class="tag">UI/UX</span>
+          <span class="tag">Responsive Design</span>
+        </div>
+        <div class="clinks"><a href="https://starseatautocover.com/" class="lb y">Live Preview</a></div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 — coming soon -->
+    <div class="pc sm coming-card">
+      <img src="assets/images/coming-soon.jpg" alt="Coming soon background" class="coming-bg"/>
+      <div class="coming-content">
+        <p class="label" style="justify-content:center;">Coming Soon</p>
+        <h3 class="ctitle" style="margin-bottom:8px;">Next Project</h3>
+        <p class="cdesc" style="font-size:13px;">Always building something new.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section style="padding:80px 7%;" class="rv">
+  <p class="label">Credentials</p>
+  <h2 class="stitle">My <em>Certifications</em></h2>
+  <div class="cgrid">
+    <div class="cc">
+      <h4>Legacy Responsive Web Design (v8)</h4>
+      <span class="cc-iss">freeCodeCamp</span>
+    </div>
+    <div class="cc">
+      <h4>Website UI/UX Designing using ChatGPT</h4>
+      <span class="cc-iss">Become a UI/UX Designer</span>
+    </div>
+    <div class="cc">
+      <h4>CompTIA IT Fundamentals (ITF+)</h4>
+      <span class="cc-iss">CompTIA</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">
+    Angelene Guiao
+    <span>Front-End Developer · UI Designer</span>
+  </div>
+
+  <div class="fsoc">
+    <a href="https://www.facebook.com/angelene.guiao" class="si" title="Facebook">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/geleneee__/" class="si" title="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+    </a>
+    <a href="https://github.com/Aeji21" class="si" title="GitHub">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/angelene-guiao-355584376/" class="si" title="LinkedIn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </a>
+    <a href="https://www.figma.com/files/team/1415622000773329871/project/276310496?fuid=1415621998781031326" class="si" title="Figma">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 0 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+    </a>
+  </div>
+
+  <div class="fcopy">&#169; 2025 Angelene Guiao</div>
+</footer>
+
+<script>
+document.querySelectorAll('.rv').forEach(el=>
+  new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:.1}).observe(el));
+document.querySelectorAll('.ttab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.ttab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+(function(){
+  const btn=document.getElementById('themeBtn');
+  const saved=localStorage.getItem('ag-theme');
+  if(saved==='light') document.body.classList.add('light');
+  if(btn) btn.addEventListener('click',()=>{
+    document.body.classList.toggle('light');
+    localStorage.setItem('ag-theme', document.body.classList.contains('light')?'light':'dark');
+  });
+})();
+
+/* ══ SLIDESHOW ENGINE ══ */
+document.querySelectorAll('.ci[data-slideshow]').forEach(ci => {
+  const slides   = ci.querySelector('.ci-slides');
+  const allSlides = ci.querySelectorAll('.ci-slide');
+  const dots     = ci.querySelectorAll('.ci-dot');
+  const prev     = ci.querySelector('.ci-prev');
+  const next     = ci.querySelector('.ci-next');
+  let current = 0;
+  let timer;
+
+  function goTo(idx) {
+    allSlides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (idx + allSlides.length) % allSlides.length;
+    slides.style.transform = `translateX(-${current * 100}%)`;
+    dots[current].classList.add('active');
+    resetTimer();
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 3500);
+  }
+
+  if (prev) prev.addEventListener('click', e => { e.stopPropagation(); goTo(current - 1); });
+  if (next) next.addEventListener('click', e => { e.stopPropagation(); goTo(current + 1); });
+  dots.forEach((dot, i) => dot.addEventListener('click', e => { e.stopPropagation(); goTo(i); }));
+
+  ci.addEventListener('mouseenter', () => clearInterval(timer));
+  ci.addEventListener('mouseleave', () => resetTimer());
+
+  resetTimer();
+});
+</script>
+</body>
+</html>

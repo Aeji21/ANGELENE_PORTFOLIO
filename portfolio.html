@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Angelene Guiao — Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,700&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg"/>
+<style>
+/* ── RESET & ROOT ─────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0d0d0c;
+  --border:rgba(255,255,255,.07);
+  --gold:#f0a500;
+  --gold2:#ffc04a;
+  --white:#f0ede6;
+  --muted:rgba(240,237,230,.42);
+  --card:rgba(255,255,255,.03);
+  --pill-bg:rgba(22,21,18,.9);
+  --f:'Plus Jakarta Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:var(--f);font-weight:400;
+  overflow-x:hidden;
+  padding-left:90px;
+  padding-top:20px;
+}
+/* grain */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;opacity:.028;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:220px;
+}
+
+/* ── SIDE NAV ─────────────────────────────────────────── */
+.sidenav{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:400;}
+.pill{
+  background:var(--pill-bg);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.08);border-radius:50px;
+  padding:14px 11px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  box-shadow:0 12px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.ni{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;color:rgba(255,255,255,.28);position:relative;transition:color .3s,background .3s;}
+.ni.active{background:var(--gold);color:#1a0e00;box-shadow:0 4px 18px rgba(240,165,0,.5);}
+.ni:not(.active):hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);}
+.ni svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ni::after{
+  content:attr(data-tip);position:absolute;left:calc(100% + 13px);top:50%;
+  transform:translateY(-50%) translateX(-6px);
+  background:rgba(18,17,14,.97);border:1px solid rgba(255,255,255,.07);
+  color:var(--white);font-family:var(--f);font-size:10.5px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;padding:6px 13px;border-radius:8px;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+}
+.ni:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
+
+/* ── SHARED ───────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+
+footer{border-top:1px solid var(--border);padding:32px 7%;display:flex;align-items:center;justify-content:space-between;}
+.fbrand{font-size:14px;font-weight:800;color:var(--gold);font-style:italic;}
+.fsoc{display:flex;gap:10px;}
+.fsi{width:33px;height:33px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;
+  justify-content:center;color:var(--muted);text-decoration:none;font-size:10px;font-weight:700;transition:all .3s;}
+.fsi:hover{border-color:rgba(240,165,0,.5);color:var(--gold);transform:translateY(-3px);}
+.fcopy{font-size:10.5px;color:var(--muted);}
+
+/* ── PAGE HERO ────────────────────────────────────────── */
+.page-hero{
+  padding:120px 7% 60px;
+  position:relative;overflow:hidden;
+}
+.page-hero::before{
+  content:'';position:absolute;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,165,0,.08) 0%,transparent 65%);
+  top:-120px;right:4%;pointer-events:none;
+  animation:blob 10s ease-in-out infinite;
+}
+@keyframes blob{0%,100%{transform:translate(0,0)scale(1);}50%{transform:translate(-30px,20px)scale(1.06);}}
+
+.page-tag{font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:9px;}
+.page-tag::before{content:'';display:block;width:22px;height:1.5px;background:var(--gold);}
+
+.page-title{font-size:clamp(52px,8vw,110px);font-weight:800;line-height:.88;letter-spacing:-3px;color:var(--white);}
+.page-title em{font-style:italic;font-weight:300;color:var(--gold);}
+.page-sub{font-size:15px;color:var(--muted);margin-top:20px;max-width:460px;line-height:1.75;}
+
+/* ── FILTER ROW ───────────────────────────────────────── */
+.filter-row{
+  padding:0 7% 52px;
+  display:flex;gap:9px;flex-wrap:wrap;
+}
+.fp{
+  padding:9px 20px;border-radius:100px;
+  font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  border:1px solid var(--border);background:var(--card);
+  color:var(--muted);transition:all .3s;font-family:var(--f);cursor:pointer;
+}
+.fp.active,.fp:hover{background:var(--gold);border-color:var(--gold);color:#1a0e00;}
+
+/* ══════════════════════════════════════════════════════
+   PROJECT CARDS — stacked vertical list
+══════════════════════════════════════════════════════ */
+.projects-list{
+  padding:0 7% 100px;
+  display:flex;flex-direction:column;
+  gap:32px;
+}
+
+.proj-card{
+  max-width:1200px;
+  width:100%;
+  margin:auto;
+}
+
+/* inside = image pane LEFT, content RIGHT */
+.proj-inner{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  min-height:380px;
+  gap:0;
+}
+
+/* alternate layout for even cards */
+.proj-card:nth-child(even) .proj-inner{
+  direction:rtl;
+}
+.proj-card:nth-child(even) .proj-inner > *{
+  direction:ltr;
+}
+
+/* ── IMAGE CAROUSEL ──────────────────────────────────────
+   KEY FIXES:
+   1. .proj-gallery is the clipping container (overflow:hidden)
+   2. .carousel-track is the wide flex strip that slides
+   3. Each .slide is exactly 100% wide of the gallery
+   4. Images fill each slide with object-fit:cover
+───────────────────────────────────────────────────────── */
+.proj-gallery{
+  position:relative;
+  overflow:hidden;            /* clips the sliding track */
+  height:460px;
+  background:#0a0a09;
+  border-radius:20px;
+}
+
+/* The scrolling strip — width set by JS */
+.carousel-track{
+  display:flex;
+  height:100%;
+  width:100%;                 /* overridden by JS to total_slides × 100% */
+  transition:transform .45s cubic-bezier(.4,0,.2,1);
+  will-change:transform;
+}
+
+/* Each slide = exactly one viewport of the gallery */
+.slide{
+  flex-shrink:0;
+  width:100%;                 /* relative to gallery, enforced by JS */
+  height:100%;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Real images — fill slide, crop nicely from top */
+.slide img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+  display:block;
+  transition:transform .6s ease;
+}
+.proj-card:hover .slide img{
+  transform:scale(1.04);
+}
+
+/* Gradient overlay so text on top of images stays readable */
+.slide::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.45) 0%, transparent 50%);
+  pointer-events:none;
+}
+
+/* Placeholder colour when no image provided */
+.slide-1a{background:linear-gradient(135deg,#1a1814,#211e18);}
+.slide-1b{background:linear-gradient(135deg,#181a14,#1e2118);}
+.slide-1c{background:linear-gradient(135deg,#1a1418,#21181e);}
+.slide-2a{background:linear-gradient(135deg,#14181a,#18201e);}
+.slide-2b{background:linear-gradient(135deg,#1a1818,#211818);}
+.slide-2c{background:linear-gradient(135deg,#181414,#201818);}
+.slide-3a{background:linear-gradient(135deg,#161614,#1e1e18);}
+.slide-3b{background:linear-gradient(135deg,#141616,#181e1e);}
+.slide-3c{background:linear-gradient(135deg,#161418,#1e1821);}
+.slide-4a{background:linear-gradient(135deg,#181614,#201e18);}
+.slide-4b{background:linear-gradient(135deg,#141618,#18201e);}
+.slide-4c{background:linear-gradient(135deg,#161818,#1e2020);}
+.slide-5a{background:linear-gradient(135deg,#161416,#1e181e);}
+.slide-5b{background:linear-gradient(135deg,#181616,#201e1e);}
+.slide-5c{background:linear-gradient(135deg,#141618,#18181e);}
+
+
+/* image number badge */
+.slide-num{
+  position:absolute;bottom:14px;right:14px;
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  color:rgba(255,255,255,.6);
+  background:rgba(0,0,0,.5);backdrop-filter:blur(8px);
+  padding:4px 10px;border-radius:100px;
+  z-index:10;
+}
+
+/* browser mock bar */
+.proj-gallery::before{
+  content:'';position:absolute;top:0;left:0;right:0;z-index:5;
+  height:28px;background:rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.proj-gallery::after{
+  content:'● ● ●';position:absolute;top:8px;left:12px;z-index:6;
+  font-size:7px;letter-spacing:4px;color:rgba(255,255,255,.18);
+  pointer-events:none;
+}
+
+/* nav arrows */
+.carr-prev,.carr-next{
+  position:absolute;top:50%;z-index:10;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(13,13,12,.8);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;transition:all .3s;color:var(--white);
+  transform:translateY(-50%);cursor:pointer;
+}
+.carr-prev{left:12px;}
+.carr-next{right:12px;}
+.carr-prev:hover,.carr-next:hover{background:var(--gold);border-color:var(--gold);color:#1a0e00;}
+.carr-prev svg,.carr-next svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* dots */
+.carr-dots{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  display:flex;gap:6px;z-index:10;
+}
+.cdot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.25);
+  transition:background .3s,transform .3s;
+  cursor:pointer;
+}
+.cdot.active{background:var(--gold);transform:scale(1.3);}
+
+/* ── PROJECT CONTENT ──────────────────────────────────── */
+.proj-content{
+  padding:36px 38px;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:0;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-left:none;
+  border-radius:0 20px 20px 0;
+}
+.proj-card:nth-child(even) .proj-content{
+  border-left:1px solid var(--border);
+  border-right:none;
+  border-radius:20px 0 0 20px;
+}
+.proj-num{
+  font-size:64px;font-weight:800;color:rgba(255,255,255,.04);
+  line-height:1;letter-spacing:-3px;margin-bottom:4px;
+}
+.proj-type{
+  font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+}
+.proj-name{
+  font-size:clamp(20px,2.2vw,27px);font-weight:800;
+  line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px;
+}
+.proj-desc{
+  font-size:14px;color:var(--muted);line-height:1.8;
+  margin-bottom:22px;font-weight:400;
+}
+
+/* tech tags */
+.proj-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px;}
+.ptag{
+  padding:5px 12px;
+  background:rgba(240,165,0,.07);border:1px solid rgba(240,165,0,.17);
+  border-radius:100px;font-size:10px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);
+}
+
+/* buttons */
+.proj-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.pbtn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:100px;
+  font-family:var(--f);font-size:11px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  text-decoration:none;transition:all .3s;
+}
+.pbtn.live{background:var(--gold);color:#1a0e00;border:none;}
+.pbtn.live:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(240,165,0,.35);}
+.pbtn.repo{background:transparent;color:var(--white);border:1px solid var(--border);}
+.pbtn.repo:hover{border-color:rgba(240,165,0,.45);color:var(--gold);}
+.pbtn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+
+/* ── RESPONSIVE ───────────────────────────────────────── */
+@media(max-width:960px){
+  body{padding-left:0;padding-bottom:80px;}
+  .sidenav{left:50%;top:auto;bottom:14px;transform:translateX(-50%);}
+  .pill{flex-direction:row;padding:10px 14px;border-radius:100px;}
+  .ni::after{display:none;}
+  .proj-inner{grid-template-columns:1fr;}
+  .proj-card:nth-child(even) .proj-inner{direction:ltr;}
+  .proj-gallery{height:280px;}
+  .proj-content{
+    border-left:1px solid var(--border) !important;
+    border-right:1px solid var(--border) !important;
+    border-top:none;
+    border-radius:0 0 20px 20px !important;
+  }
+  .proj-gallery{border-radius:20px 20px 0 0;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+}
+
+/* ══ FOOTER ══════════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:40px 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;
+}
+footer::before{
+  content:'';position:absolute;top:0;left:7%;right:7%;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold) 30%,var(--gold) 70%,transparent);
+  opacity:.18;
+}
+.fbrand{
+  font-size:18px;font-weight:800;color:var(--gold);
+  letter-spacing:-0.5px;font-style:italic;
+}
+.fbrand span{
+  display:block;font-size:9px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:2px;
+}
+.fsoc{display:flex;gap:8px;}
+.si{
+  width:38px;height:38px;
+  border:1px solid var(--border);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;
+  background:var(--card);
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+}
+.si svg{width:17px;height:17px;fill:currentColor;}
+.si:hover{
+  border-color:rgba(240,165,0,.5);
+  color:var(--gold);
+  background:rgba(240,165,0,.07);
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(240,165,0,.15);
+}
+.fcopy{font-size:10px;color:var(--muted);letter-spacing:.5px;}
+body.light .si{background:rgba(0,0,0,.03);}
+body.light .si:hover{background:rgba(240,165,0,.08);}
+@media(max-width:960px){
+  footer{flex-direction:column;gap:20px;text-align:center;}
+  footer::before{left:0;right:0;}
+}
+.fcopy{font-size:10.5px;color:var(--muted);letter-spacing:.5px;}
+
+@media(max-width:960px){
+  body{padding-left:0;padding-bottom:80px;}
+  .sidenav{left:50%;top:auto;bottom:14px;transform:translateX(-50%);}
+  .pill{flex-direction:row;padding:10px 14px;border-radius:100px;}
+  .ni::after{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .hero-r{display:none;}
+  .pgrid,.cgrid{grid-template-columns:1fr;}
+  .pc.feat{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+}
+
+
+/* ══ LOGO ════════════════════════════════════════════════ */
+.site-logo{
+  position:fixed;top:20px;left:16px;z-index:500;
+  width:46px;height:46px;
+  background:var(--pill-bg);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+  transition:transform .3s,box-shadow .3s;
+  text-decoration:none;overflow:hidden;
+}
+.site-logo:hover{transform:scale(1.08);box-shadow:0 10px 32px rgba(240,165,0,.25);}
+.site-logo img{
+  width:28px;height:28px;object-fit:contain;
+  filter:invert(1) brightness(1.2);
+  transition:filter .3s;
+}
+
+/* theme-toggle */
+.theme-btn{
+  width:44px;height:44px;border-radius:50%;border:none;
+  background:transparent;color:rgba(255,255,255,.28);
+  display:flex;align-items:center;justify-content:center;transition:color .3s,background .3s;
+  position:relative;margin-top:6px;cursor:pointer;
+}
+.theme-btn:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);}
+.theme-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.theme-btn::after{
+  content:attr(data-tip);
+  position:absolute;left:calc(100% + 13px);top:50%;
+  transform:translateY(-50%) translateX(-6px);
+  background:rgba(18,17,14,.97);border:1px solid rgba(255,255,255,.07);
+  color:var(--white);font-family:var(--f);font-size:10.5px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:6px 13px;border-radius:8px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+}
+.theme-btn:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
+.icon-sun{display:none;}
+.icon-moon{display:block;}
+
+/* ══ LIGHT MODE ══════════════════════════════════════════ */
+body.light{
+  --bg:#f5f2eb;
+  --surface:#edeae1;
+  --border:rgba(0,0,0,.09);
+  --white:#1a1916;
+  --muted:rgba(26,25,22,.52);
+  --card:rgba(0,0,0,.03);
+  --pill-bg:rgba(255,253,248,.92);
+  background:var(--bg);color:var(--white);
+}
+body.light .site-logo{background:rgba(255,253,248,.95);border-color:rgba(0,0,0,.1);box-shadow:0 6px 24px rgba(0,0,0,.12);}
+body.light .site-logo img{filter:none;}
+body.light .pill{background:rgba(255,253,248,.95);border-color:rgba(0,0,0,.1);box-shadow:0 12px 44px rgba(0,0,0,.12);}
+body.light .ni{color:rgba(26,25,22,.35);}
+body.light .ni:not(.active):hover{background:rgba(0,0,0,.06);color:rgba(26,25,22,.7);}
+body.light .ni::after{background:rgba(255,253,248,.98);border-color:rgba(0,0,0,.08);color:var(--white);}
+body.light .theme-btn{color:rgba(26,25,22,.35);}
+body.light .theme-btn:hover{background:rgba(0,0,0,.06);color:rgba(26,25,22,.7);}
+body.light .theme-btn::after{background:rgba(255,253,248,.98);border-color:rgba(0,0,0,.08);color:var(--white);}
+body.light .icon-sun{display:block;}
+body.light .icon-moon{display:none;}
+body.light footer{border-top-color:var(--border);}
+@media(max-width:960px){
+  .site-logo{top:16px;left:16px;}
+  .theme-btn{margin-top:0;}
+}
+</style>
+</head>
+<body>
+<a href="index.html" class="site-logo" title="Angelene Guiao">
+  <img src="assets/images/logo.jpg" alt="AG Logo"/>
+</a>
+
+<!-- SIDE NAV -->
+<aside class="sidenav">
+  <div class="pill">
+    <a class="ni" href="index.html" data-tip="Home">
+      <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    </a>
+    <a class="ni" href="about_me.html" data-tip="About">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </a>
+    <a class="ni active" href="portfolio.html" data-tip="Projects">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    </a>
+    <a class="ni" href="resume.html" data-tip="Resume">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+    </a>
+    <a class="ni" href="contact.html" data-tip="Contact">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92V19a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013 4.18 2 2 0 015 2h2.09a2 2 0 012 1.72 12 12 0 00.57 2.57 2 2 0 01-.45 2.11L8.09 9.91A16 16 0 0014.09 15.9l1.51-1.12a2 2 0 012.11-.45 12 12 0 002.57.57A2 2 0 0122 16.92z"/></svg>
+    </a>
+    <div style="width:28px;height:1px;background:var(--border);margin:4px 0;"></div>
+    <button class="theme-btn" id="themeBtn" data-tip="Toggle Theme" aria-label="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</aside>
+
+<!-- PAGE HERO -->
+<div class="page-hero rv">
+  <div class="page-tag">Portfolio</div>
+  <h1 class="page-title">My <em>Work</em></h1>
+  <p class="page-sub">5 projects — each one a different challenge, the same obsession with clean design and working code.</p>
+</div>
+
+<!-- ══ PROJECT LIST ══ -->
+<div class="projects-list">
+
+  <!-- PROJECT 1 -->
+  <div class="proj-card rv" data-cat="web">
+    <div class="proj-inner">
+      <div class="proj-gallery" data-carousel>
+        <div class="carousel-track" data-track>
+          <!-- Slide 1 — has a real image -->
+          <div class="slide slide-1a">
+            <img src="assets/images/AFFORDALABAS_HOME.png" alt="Project screenshot 1">
+            <span class="slide-num">01 / 03</span>
+          </div>
+          <!-- Slides 2 & 3 — replace src with your real screenshots -->
+          <div class="slide slide-1b">
+            <img src="assets/images/AFFORDALABAS_ABOUT.png" alt="Project screenshot 2" onerror="this.style.display='none'">
+            <span class="slide-num">02 / 03</span>
+          </div>
+          <div class="slide slide-1c">
+            <img src="assets/images/AFFORDALABAS_BOOK.png" alt="Project screenshot 3" onerror="this.style.display='none'">
+            <span class="slide-num">03 / 03</span>
+          </div>
+        </div>
+        <button class="carr-prev" data-prev><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="carr-next" data-next><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <div class="carr-dots"><span class="cdot active"></span><span class="cdot"></span><span class="cdot"></span></div>
+      </div>
+      <div class="proj-content">
+        <div class="proj-num">01</div>
+        <p class="proj-type">Web Application</p>
+        <h2 class="proj-name">Affordalabs Appointment Booking System</h2>
+        <p class="proj-desc">An appointment booking system designed for Affordalabs that allows patients to schedule diagnostic services online, manage bookings, and receive confirmations. The system includes an admin dashboard for managing appointments and improving clinic workflow efficiency.</p>
+        <div class="proj-tags">
+          <span class="ptag">HTML</span>
+          <span class="ptag">CSS</span>
+          <span class="ptag">JavaScript</span>
+          <span class="ptag">PHP</span>
+          <span class="ptag">MySQL</span>
+        </div>
+        <div class="proj-btns">
+          <a href="https://affordalabs.com.ph/" class="pbtn live">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live Preview
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="proj-card rv" data-cat="ui" style="transition-delay:.08s">
+    <div class="proj-inner">
+      <div class="proj-gallery" data-carousel>
+        <div class="carousel-track" data-track>
+          <div class="slide slide-2a">
+            <img src="assets/images/VINASDELUXE_HOME.png" alt="E-commerce screenshot 1" onerror="this.style.display='none'">
+            <span class="slide-num">01 / 03</span>
+          </div>
+          <div class="slide slide-2b">
+            <img src="assets/images/VINASDELUXE_FACILITIES.png" alt="E-commerce screenshot 2" onerror="this.style.display='none'">
+            <span class="slide-num">02 / 03</span>
+          </div>
+          <div class="slide slide-2c">
+            <img src="assets/images/VINASDELUXE_CONTACT.png" alt="E-commerce screenshot 3" onerror="this.style.display='none'">
+            <span class="slide-num">03 / 03</span>
+          </div>
+        </div>
+        <button class="carr-prev" data-prev><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="carr-next" data-next><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <div class="carr-dots"><span class="cdot active"></span><span class="cdot"></span><span class="cdot"></span></div>
+      </div>
+      <div class="proj-content">
+        <div class="proj-num">02</div>
+        <p class="proj-type">Web Application</p>
+        <h2 class="proj-name">Vinas Deluxe Hotel Booking and Reservation System</h2>
+        <p class="proj-desc">A web-based hotel booking system for Vinas Deluxe that manages room availability, guest reservations, and booking operations. Users can view rooms, book online, and receive confirmations, while administrators monitor occupancy and manage bookings through a centralized dashboard.</p>
+        <div class="proj-tags">
+            <span class="ptag">PHP</span>
+            <span class="ptag">MySQL</span>
+            <span class="ptag">HTML5</span>
+            <span class="ptag">CSS3</span>
+            <span class="ptag">JavaScript</span>
+        </div>
+        <div class="proj-btns">
+          <a href="https://vinasdeluxehotel.kesug.com/" class="pbtn live">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live View
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 3 -->
+  <div class="proj-card rv" data-cat="web" style="transition-delay:.16s">
+    <div class="proj-inner">
+      <div class="proj-gallery" data-carousel>
+        <div class="carousel-track" data-track>
+          <div class="slide slide-3a">
+            <img src="assets/images/GEAR_UP_GO_HOME.png" alt="Blog screenshot 1" onerror="this.style.display='none'">
+            <span class="slide-num">01 / 03</span>
+          </div>
+          <div class="slide slide-3b">
+            <img src="assets/images/GEAR_UP_GO_BLOG.png" alt="Blog screenshot 2" onerror="this.style.display='none'">
+            <span class="slide-num">02 / 03</span>
+          </div>
+          <div class="slide slide-3c">
+            <img src="assets/images/GEAR_UP_GO_CONTACT.png" alt="Blog screenshot 3" onerror="this.style.display='none'">
+            <span class="slide-num">03 / 03</span>
+          </div>
+        </div>
+        <button class="carr-prev" data-prev><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="carr-next" data-next><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <div class="carr-dots"><span class="cdot active"></span><span class="cdot"></span><span class="cdot"></span></div>
+      </div>
+      <div class="proj-content">
+        <div class="proj-num">03</div>
+        <p class="proj-type">Web Application</p>
+        <h2 class="proj-name">Gear Up & Go Camping Blog</h2>
+        <p class="proj-desc"> A WordPress-powered camping and outdoor blog that shares guides, tips, and experiences to inspire people to explore nature and disconnect from screens. Features responsive layouts, SEO optimization, and an engaging reading experience across devices.</p>
+        <div class="proj-tags">
+          <span class="ptag">WordPress</span>
+          <span class="ptag">Responsive Design</span>
+          <span class="ptag">SEO Optimization</span>
+        </div>
+        <div class="proj-btns">
+          <a href="https://gearupandgo9.wordpress.com/" class="pbtn live">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live Preview
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 4 -->
+  <div class="proj-card rv" data-cat="fullstack" style="transition-delay:.24s">
+    <div class="proj-inner">
+      <div class="proj-gallery" data-carousel>
+        <div class="carousel-track" data-track>
+          <div class="slide slide-4a">
+            <img src="assets/images/BEN_IBE_HOME.png" alt="Dashboard screenshot 1" onerror="this.style.display='none'">
+            <span class="slide-num">01 / 03</span>
+          </div>
+          <div class="slide slide-4b">
+            <img src="assets/images/BEN_IBE_FEATURES.png" alt="Dashboard screenshot 2" onerror="this.style.display='none'">
+            <span class="slide-num">02 / 03</span>
+          </div>
+          <div class="slide slide-4c">
+            <img src="assets/images/BEN_IBE_PRODUCTS.png" alt="Dashboard screenshot 3" onerror="this.style.display='none'">
+            <span class="slide-num">03 / 03</span>
+          </div>
+        </div>
+        <button class="carr-prev" data-prev><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="carr-next" data-next><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <div class="carr-dots"><span class="cdot active"></span><span class="cdot"></span><span class="cdot"></span></div>
+      </div>
+      <div class="proj-content">
+        <div class="proj-num">04</div>
+        <p class="proj-type">Web Application</p>
+        <h2 class="proj-name">BEN IBE Flower Shop Ordering Website</h2>
+        <p class="proj-desc">A flower shop website that allows customers to browse bouquet collections, place orders, and choose between pickup or third-party delivery services. The project focuses on a clean interface, smooth navigation, and a simple ordering experience using front-end technologies.</p>
+        <div class="proj-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <div class="proj-btns">
+          <a href="https://dainty-raindrop-c31068.netlify.app/" class="pbtn live">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live Preview
+          </a>
+          <a href="https://github.com/Aeji21/FLOWER-SHOP-BEN-IBE-" class="pbtn repo">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            GitHub Repo
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 5 -->
+  <div class="proj-card rv" data-cat="ui" style="transition-delay:.32s">
+    <div class="proj-inner">
+      <div class="proj-gallery" data-carousel>
+        <div class="carousel-track" data-track>
+          <div class="slide slide-5a">
+            <img src="assets/images/STARSEAT_HOME.png" alt="Portfolio screenshot 1" onerror="this.style.display='none'">
+            <span class="slide-num">01 / 03</span>
+          </div>
+          <div class="slide slide-5b">
+            <img src="assets/images/STARSEAT_FEATURES.png" alt="Portfolio screenshot 2" onerror="this.style.display='none'">
+            <span class="slide-num">02 / 03</span>
+          </div>
+          <div class="slide slide-5c">
+            <img src="assets/images/STARSEAT_SERVICES.png" alt="Portfolio screenshot 3" onerror="this.style.display='none'">
+            <span class="slide-num">03 / 03</span>
+          </div>
+        </div>
+        <button class="carr-prev" data-prev><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="carr-next" data-next><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <div class="carr-dots"><span class="cdot active"></span><span class="cdot"></span><span class="cdot"></span></div>
+      </div>
+      <div class="proj-content">
+        <div class="proj-num">05</div>
+        <p class="proj-type">Business Website</p>
+        <h2 class="proj-name">Star Seat Auto Cover Website</h2>
+        <p class="proj-desc">A business website built for Star Seat Auto Cover to showcase car seat cover products, services, and customer inquiries. Developed using WordPress and Elementor with a focus on responsive design, on-page SEO, and conversion rate optimization to improve visibility and generate leads.</p>
+        <div class="proj-tags">
+          <span class="tag">WordPress</span>
+          <span class="tag">Elementor</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">On-Page SEO</span>
+          <span class="tag">CRO</span>
+          <span class="tag">Responsive Design</span>
+        </div>
+        <div class="proj-btns">
+          <a href="https://starseatautocover.com/" class="pbtn live">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Live Preview
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /projects-list -->
+
+<footer>
+  <div class="fbrand">
+    Angelene Guiao
+    <span>Front-End Developer · UI Designer</span>
+  </div>
+
+  <div class="fsoc">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/angelene.guiao" class="si" title="Facebook">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/geleneee__/" class="si" title="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+    </a>
+    <!-- GitHub -->
+    <a href="https://github.com/Aeji21" class="si" title="GitHub">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/angelene-guiao-355584376/" class="si" title="LinkedIn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </a>
+    <!-- Figma -->
+    <a href="https://www.figma.com/files/team/1415622000773329871/project/276310496?fuid=1415621998781031326" class="si" title="Figma">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 0 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+    </a>
+  </div>
+
+  <div class="fcopy">&#169; 2025 Angelene Guiao</div>
+</footer>
+
+<script>
+/* ── Scroll Reveal ── */
+document.querySelectorAll('.rv').forEach(el =>
+  new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: .07 }).observe(el)
+);
+
+/* ══════════════════════════════════════════
+   CAROUSEL — fixed version
+   The track slides via translateX.
+   Each slide is sized to exactly the gallery width.
+═══════════════════════════════════════════ */
+document.querySelectorAll('[data-carousel]').forEach(gallery => {
+  const track  = gallery.querySelector('[data-track]');
+  const slides = gallery.querySelectorAll('.slide');
+  const dots   = gallery.querySelectorAll('.cdot');
+  const total  = slides.length;
+  let idx = 0;
+  let timer;
+
+  // Make track wide enough to hold all slides side by side
+  track.style.width = `${total * 100}%`;
+
+  // Each slide must be exactly 1/total of the track width
+  slides.forEach(s => {
+    s.style.width = `${100 / total}%`;
+    s.style.flexShrink = '0';
+  });
+
+  function go(n) {
+    idx = ((n % total) + total) % total;
+    // Translate by one gallery-width per step
+    track.style.transform = `translateX(-${idx * (100 / total)}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+
+    // Update slide-num text (optional but nice)
+    slides.forEach((s, i) => {
+      const num = s.querySelector('.slide-num');
+      if (num) num.textContent = `${String(i + 1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
+    });
+  }
+
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(() => go(idx + 1), 4000);
+  }
+
+  gallery.querySelector('[data-prev]').addEventListener('click', e => {
+    e.stopPropagation(); go(idx - 1); startAuto();
+  });
+  gallery.querySelector('[data-next]').addEventListener('click', e => {
+    e.stopPropagation(); go(idx + 1); startAuto();
+  });
+  dots.forEach((d, i) => d.addEventListener('click', () => { go(i); startAuto(); }));
+
+  // Touch / swipe
+  let tx = 0;
+  gallery.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  gallery.addEventListener('touchend', e => {
+    const diff = tx - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { go(diff > 0 ? idx + 1 : idx - 1); startAuto(); }
+  });
+
+  startAuto();
+  go(0); // initialise positions cleanly
+});
+
+/* ── Filter ── */
+document.querySelectorAll('.fp').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.fp').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.proj-card').forEach(card => {
+      const show = f === 'all' || card.dataset.cat === f;
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+/* ── Theme toggle ── */
+(function () {
+  const btn = document.getElementById('themeBtn');
+  if (localStorage.getItem('ag-theme') === 'light') document.body.classList.add('light');
+  if (btn) btn.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    localStorage.setItem('ag-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
